@@ -56,10 +56,10 @@
       <!-- Comments list -->
       <div class="comments-list" v-if="comments.length">
         <div class="comment-item" v-for="(c, i) in comments" :key="i">
-          <div class="comment-avatar">{{ getInitial(c.userId?.email || c.user || 'U') }}</div>
+          <div class="comment-avatar">{{ getInitial(anonName(c.userId)) }}</div>
           <div class="comment-body">
             <div class="comment-header">
-              <span class="comment-user">{{ c.userId?.email || c.user || 'User' }}</span>
+              <span class="comment-user">{{ anonName(c.userId) }}</span>
             </div>
             <p class="comment-text">{{ c.comment }}</p>
           </div>
@@ -89,6 +89,7 @@ import { useRoute } from 'vue-router'
 import api from '../api'
 import { authStore } from '../auth'
 import { notyf } from '../notyf'
+import { anonName } from '../utils/anonName'
 
 const route = useRoute()
 const movie = ref(null)
